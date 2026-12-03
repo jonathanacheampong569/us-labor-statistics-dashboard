@@ -1,0 +1,205 @@
+date,series_id,indicator,value,unit
+2024-01-01,CES0500000003,"Average hourly earnings, private sector",34.47,Dollars per hour
+2024-01-01,CES0500000002,"Average weekly hours, private sector",34.2,Hours per week
+2024-01-01,LNS12300000,Employment-population ratio,60.2,Percent
+2024-01-01,LNS11300000,Labor force participation rate,62.5,Percent
+2024-01-01,CES0000000001,Total nonfarm payroll employment,157032.0,Thousands of jobs
+2024-01-01,LNS14000000,Unemployment rate,3.7,Percent
+2024-02-01,CES0500000003,"Average hourly earnings, private sector",34.52,Dollars per hour
+2024-02-01,CES0500000002,"Average weekly hours, private sector",34.4,Hours per week
+2024-02-01,LNS12300000,Employment-population ratio,60.2,Percent
+2024-02-01,LNS11300000,Labor force participation rate,62.6,Percent
+2024-02-01,CES0000000001,Total nonfarm payroll employment,157238.0,Thousands of jobs
+2024-02-01,LNS14000000,Unemployment rate,3.9,Percent
+2024-03-01,CES0500000003,"Average hourly earnings, private sector",34.65,Dollars per hour
+2024-03-01,CES0500000002,"Average weekly hours, private sector",34.4,Hours per week
+2024-03-01,LNS12300000,Employment-population ratio,60.3,Percent
+2024-03-01,LNS11300000,Labor force participation rate,62.7,Percent
+2024-03-01,CES0000000001,Total nonfarm payroll employment,157466.0,Thousands of jobs
+2024-03-01,LNS14000000,Unemployment rate,3.9,Percent
+2024-04-01,CES0500000003,"Average hourly earnings, private sector",34.76,Dollars per hour
+2024-04-01,CES0500000002,"Average weekly hours, private sector",34.2,Hours per week
+2024-04-01,LNS12300000,Employment-population ratio,60.2,Percent
+2024-04-01,LNS11300000,Labor force participation rate,62.6,Percent
+2024-04-01,CES0000000001,Total nonfarm payroll employment,157530.0,Thousands of jobs
+2024-04-01,LNS14000000,Unemployment rate,3.9,Percent
+2024-05-01,CES0500000003,"Average hourly earnings, private sector",34.89,Dollars per hour
+2024-05-01,CES0500000002,"Average weekly hours, private sector",34.3,Hours per week
+2024-05-01,LNS12300000,Employment-population ratio,60.1,Percent
+2024-05-01,LNS11300000,Labor force participation rate,62.6,Percent
+2024-05-01,CES0000000001,Total nonfarm payroll employment,157608.0,Thousands of jobs
+2024-05-01,LNS14000000,Unemployment rate,3.9,Percent
+2024-06-01,CES0500000003,"Average hourly earnings, private sector",35.01,Dollars per hour
+2024-06-01,CES0500000002,"Average weekly hours, private sector",34.3,Hours per week
+2024-06-01,LNS12300000,Employment-population ratio,60.0,Percent
+2024-06-01,LNS11300000,Labor force participation rate,62.6,Percent
+2024-06-01,CES0000000001,Total nonfarm payroll employment,157695.0,Thousands of jobs
+2024-06-01,LNS14000000,Unemployment rate,4.1,Percent
+2024-07-01,CES0500000003,"Average hourly earnings, private sector",35.08,Dollars per hour
+2024-07-01,CES0500000002,"Average weekly hours, private sector",34.2,Hours per week
+2024-07-01,LNS12300000,Employment-population ratio,60.0,Percent
+2024-07-01,LNS11300000,Labor force participation rate,62.7,Percent
+2024-07-01,CES0000000001,Total nonfarm payroll employment,157748.0,Thousands of jobs
+2024-07-01,LNS14000000,Unemployment rate,4.2,Percent
+2024-08-01,CES0500000003,"Average hourly earnings, private sector",35.22,Dollars per hour
+2024-08-01,CES0500000002,"Average weekly hours, private sector",34.3,Hours per week
+2024-08-01,LNS12300000,Employment-population ratio,60.0,Percent
+2024-08-01,LNS11300000,Labor force participation rate,62.7,Percent
+2024-08-01,CES0000000001,Total nonfarm payroll employment,157757.0,Thousands of jobs
+2024-08-01,LNS14000000,Unemployment rate,4.2,Percent
+2024-09-01,CES0500000003,"Average hourly earnings, private sector",35.34,Dollars per hour
+2024-09-01,CES0500000002,"Average weekly hours, private sector",34.3,Hours per week
+2024-09-01,LNS12300000,Employment-population ratio,60.1,Percent
+2024-09-01,LNS11300000,Labor force participation rate,62.7,Percent
+2024-09-01,CES0000000001,Total nonfarm payroll employment,157912.0,Thousands of jobs
+2024-09-01,LNS14000000,Unemployment rate,4.1,Percent
+2024-10-01,CES0500000003,"Average hourly earnings, private sector",35.46,Dollars per hour
+2024-10-01,CES0500000002,"Average weekly hours, private sector",34.2,Hours per week
+2024-10-01,LNS12300000,Employment-population ratio,60.0,Percent
+2024-10-01,LNS11300000,Labor force participation rate,62.5,Percent
+2024-10-01,CES0000000001,Total nonfarm payroll employment,157945.0,Thousands of jobs
+2024-10-01,LNS14000000,Unemployment rate,4.1,Percent
+2024-11-01,CES0500000003,"Average hourly earnings, private sector",35.6,Dollars per hour
+2024-11-01,CES0500000002,"Average weekly hours, private sector",34.3,Hours per week
+2024-11-01,LNS12300000,Employment-population ratio,59.8,Percent
+2024-11-01,LNS11300000,Labor force participation rate,62.4,Percent
+2024-11-01,CES0000000001,Total nonfarm payroll employment,158079.0,Thousands of jobs
+2024-11-01,LNS14000000,Unemployment rate,4.2,Percent
+2024-12-01,CES0500000003,"Average hourly earnings, private sector",35.69,Dollars per hour
+2024-12-01,CES0500000002,"Average weekly hours, private sector",34.3,Hours per week
+2024-12-01,LNS12300000,Employment-population ratio,59.9,Percent
+2024-12-01,LNS11300000,Labor force participation rate,62.5,Percent
+2024-12-01,CES0000000001,Total nonfarm payroll employment,158316.0,Thousands of jobs
+2024-12-01,LNS14000000,Unemployment rate,4.1,Percent
+2025-01-01,CES0500000003,"Average hourly earnings, private sector",35.84,Dollars per hour
+2025-01-01,CES0500000002,"Average weekly hours, private sector",34.1,Hours per week
+2025-01-01,LNS12300000,Employment-population ratio,60.1,Percent
+2025-01-01,LNS11300000,Labor force participation rate,62.6,Percent
+2025-01-01,CES0000000001,Total nonfarm payroll employment,158268.0,Thousands of jobs
+2025-01-01,LNS14000000,Unemployment rate,4.0,Percent
+2025-02-01,CES0500000003,"Average hourly earnings, private sector",35.94,Dollars per hour
+2025-02-01,CES0500000002,"Average weekly hours, private sector",34.2,Hours per week
+2025-02-01,LNS12300000,Employment-population ratio,59.9,Percent
+2025-02-01,LNS11300000,Labor force participation rate,62.5,Percent
+2025-02-01,CES0000000001,Total nonfarm payroll employment,158310.0,Thousands of jobs
+2025-02-01,LNS14000000,Unemployment rate,4.2,Percent
+2025-03-01,CES0500000003,"Average hourly earnings, private sector",36.11,Dollars per hour
+2025-03-01,CES0500000002,"Average weekly hours, private sector",34.2,Hours per week
+2025-03-01,LNS12300000,Employment-population ratio,59.9,Percent
+2025-03-01,LNS11300000,Labor force participation rate,62.5,Percent
+2025-03-01,CES0000000001,Total nonfarm payroll employment,158377.0,Thousands of jobs
+2025-03-01,LNS14000000,Unemployment rate,4.2,Percent
+2025-04-01,CES0500000003,"Average hourly earnings, private sector",36.12,Dollars per hour
+2025-04-01,CES0500000002,"Average weekly hours, private sector",34.3,Hours per week
+2025-04-01,LNS12300000,Employment-population ratio,60.0,Percent
+2025-04-01,LNS11300000,Labor force participation rate,62.6,Percent
+2025-04-01,CES0000000001,Total nonfarm payroll employment,158485.0,Thousands of jobs
+2025-04-01,LNS14000000,Unemployment rate,4.2,Percent
+2025-05-01,CES0500000003,"Average hourly earnings, private sector",36.28,Dollars per hour
+2025-05-01,CES0500000002,"Average weekly hours, private sector",34.2,Hours per week
+2025-05-01,LNS12300000,Employment-population ratio,59.7,Percent
+2025-05-01,LNS11300000,Labor force participation rate,62.4,Percent
+2025-05-01,CES0000000001,Total nonfarm payroll employment,158498.0,Thousands of jobs
+2025-05-01,LNS14000000,Unemployment rate,4.3,Percent
+2025-06-01,CES0500000003,"Average hourly earnings, private sector",36.36,Dollars per hour
+2025-06-01,CES0500000002,"Average weekly hours, private sector",34.2,Hours per week
+2025-06-01,LNS12300000,Employment-population ratio,59.7,Percent
+2025-06-01,LNS11300000,Labor force participation rate,62.3,Percent
+2025-06-01,CES0000000001,Total nonfarm payroll employment,158478.0,Thousands of jobs
+2025-06-01,LNS14000000,Unemployment rate,4.1,Percent
+2025-07-01,CES0500000003,"Average hourly earnings, private sector",36.47,Dollars per hour
+2025-07-01,CES0500000002,"Average weekly hours, private sector",34.2,Hours per week
+2025-07-01,LNS12300000,Employment-population ratio,59.6,Percent
+2025-07-01,LNS11300000,Labor force participation rate,62.2,Percent
+2025-07-01,CES0000000001,Total nonfarm payroll employment,158542.0,Thousands of jobs
+2025-07-01,LNS14000000,Unemployment rate,4.3,Percent
+2025-08-01,CES0500000003,"Average hourly earnings, private sector",36.62,Dollars per hour
+2025-08-01,CES0500000002,"Average weekly hours, private sector",34.2,Hours per week
+2025-08-01,LNS12300000,Employment-population ratio,59.6,Percent
+2025-08-01,LNS11300000,Labor force participation rate,62.3,Percent
+2025-08-01,CES0000000001,Total nonfarm payroll employment,158472.0,Thousands of jobs
+2025-08-01,LNS14000000,Unemployment rate,4.3,Percent
+2025-09-01,CES0500000003,"Average hourly earnings, private sector",36.7,Dollars per hour
+2025-09-01,CES0500000002,"Average weekly hours, private sector",34.2,Hours per week
+2025-09-01,LNS12300000,Employment-population ratio,59.7,Percent
+2025-09-01,LNS11300000,Labor force participation rate,62.5,Percent
+2025-09-01,CES0000000001,Total nonfarm payroll employment,158548.0,Thousands of jobs
+2025-09-01,LNS14000000,Unemployment rate,4.4,Percent
+2025-10-01,CES0500000003,"Average hourly earnings, private sector",36.85,Dollars per hour
+2025-10-01,CES0500000002,"Average weekly hours, private sector",34.2,Hours per week
+2025-10-01,LNS12300000,Employment-population ratio,,Percent
+2025-10-01,LNS11300000,Labor force participation rate,,Percent
+2025-10-01,CES0000000001,Total nonfarm payroll employment,158408.0,Thousands of jobs
+2025-10-01,LNS14000000,Unemployment rate,,Percent
+2025-11-01,CES0500000003,"Average hourly earnings, private sector",37.0,Dollars per hour
+2025-11-01,CES0500000002,"Average weekly hours, private sector",34.3,Hours per week
+2025-11-01,LNS12300000,Employment-population ratio,59.6,Percent
+2025-11-01,LNS11300000,Labor force participation rate,62.5,Percent
+2025-11-01,CES0000000001,Total nonfarm payroll employment,158449.0,Thousands of jobs
+2025-11-01,LNS14000000,Unemployment rate,4.5,Percent
+2025-12-01,CES0500000003,"Average hourly earnings, private sector",37.02,Dollars per hour
+2025-12-01,CES0500000002,"Average weekly hours, private sector",34.2,Hours per week
+2025-12-01,LNS12300000,Employment-population ratio,59.7,Percent
+2025-12-01,LNS11300000,Labor force participation rate,62.4,Percent
+2025-12-01,CES0000000001,Total nonfarm payroll employment,158432.0,Thousands of jobs
+2025-12-01,LNS14000000,Unemployment rate,4.4,Percent
+2026-01-01,CES0500000003,"Average hourly earnings, private sector",37.15,Dollars per hour
+2026-01-01,CES0500000002,"Average weekly hours, private sector",34.3,Hours per week
+2026-01-01,LNS12300000,Employment-population ratio,59.4,Percent
+2026-01-01,LNS11300000,Labor force participation rate,62.1,Percent
+2026-01-01,CES0000000001,Total nonfarm payroll employment,158592.0,Thousands of jobs
+2026-01-01,LNS14000000,Unemployment rate,4.3,Percent
+2026-02-01,CES0500000003,"Average hourly earnings, private sector",37.27,Dollars per hour
+2026-02-01,CES0500000002,"Average weekly hours, private sector",34.3,Hours per week
+2026-02-01,LNS12300000,Employment-population ratio,59.3,Percent
+2026-02-01,LNS11300000,Labor force participation rate,62.0,Percent
+2026-02-01,CES0000000001,Total nonfarm payroll employment,158436.0,Thousands of jobs
+2026-02-01,LNS14000000,Unemployment rate,4.4,Percent
+2026-03-01,CES0500000003,"Average hourly earnings, private sector",37.35,Dollars per hour
+2026-03-01,CES0500000002,"Average weekly hours, private sector",34.2,Hours per week
+2026-03-01,LNS12300000,Employment-population ratio,59.2,Percent
+2026-03-01,LNS11300000,Labor force participation rate,61.9,Percent
+2026-03-01,CES0000000001,Total nonfarm payroll employment,158650.0,Thousands of jobs
+2026-03-01,LNS14000000,Unemployment rate,4.3,Percent
+2026-04-01,CES0500000003,"Average hourly earnings, private sector",37.41,Dollars per hour
+2026-04-01,CES0500000002,"Average weekly hours, private sector",34.3,Hours per week
+2026-04-01,LNS12300000,Employment-population ratio,59.1,Percent
+2026-04-01,LNS11300000,Labor force participation rate,61.8,Percent
+2026-04-01,CES0000000001,Total nonfarm payroll employment,158798.0,Thousands of jobs
+2026-04-01,LNS14000000,Unemployment rate,4.3,Percent
+2026-05-01,CES0500000003,"Average hourly earnings, private sector",37.49,Dollars per hour
+2026-05-01,CES0500000002,"Average weekly hours, private sector",34.3,Hours per week
+2026-05-01,LNS12300000,Employment-population ratio,59.2,Percent
+2026-05-01,LNS11300000,Labor force participation rate,61.8,Percent
+2026-05-01,CES0000000001,Total nonfarm payroll employment,158861.0,Thousands of jobs
+2026-05-01,LNS14000000,Unemployment rate,4.3,Percent
+2026-06-01,CES0500000003,"Average hourly earnings, private sector",37.59,Dollars per hour
+2026-06-01,CES0500000002,"Average weekly hours, private sector",34.3,Hours per week
+2026-06-01,LNS12300000,Employment-population ratio,59.0,Percent
+2026-06-01,LNS11300000,Labor force participation rate,61.5,Percent
+2026-06-01,CES0000000001,Total nonfarm payroll employment,158892.0,Thousands of jobs
+2026-06-01,LNS14000000,Unemployment rate,4.2,Percent
+2026-07-01,CES0500000003,"Average hourly earnings, private sector",37.64,Dollars per hour
+2026-07-01,CES0500000002,"Average weekly hours, private sector",34.3,Hours per week
+2026-07-01,LNS12300000,Employment-population ratio,58.9,Percent
+2026-07-01,LNS11300000,Labor force participation rate,61.4,Percent
+2026-07-01,CES0000000001,Total nonfarm payroll employment,158882.0,Thousands of jobs
+2026-07-01,LNS14000000,Unemployment rate,4.1,Percent
+2026-08-01,CES0500000003,"Average hourly earnings, private sector",37.76,Dollars per hour
+2026-08-01,CES0500000002,"Average weekly hours, private sector",34.4,Hours per week
+2026-08-01,LNS12300000,Employment-population ratio,59.1,Percent
+2026-08-01,LNS11300000,Labor force participation rate,61.6,Percent
+2026-08-01,CES0000000001,Total nonfarm payroll employment,159068.0,Thousands of jobs
+2026-08-01,LNS14000000,Unemployment rate,4.1,Percent
+2026-09-01,CES0500000003,"Average hourly earnings, private sector",37.86,Dollars per hour
+2026-09-01,CES0500000002,"Average weekly hours, private sector",34.4,Hours per week
+2026-09-01,LNS12300000,Employment-population ratio,59.2,Percent
+2026-09-01,LNS11300000,Labor force participation rate,61.8,Percent
+2026-09-01,CES0000000001,Total nonfarm payroll employment,159128.0,Thousands of jobs
+2026-09-01,LNS14000000,Unemployment rate,4.2,Percent
+2026-10-01,CES0500000003,"Average hourly earnings, private sector",38.0,Dollars per hour
+2026-10-01,CES0500000002,"Average weekly hours, private sector",34.4,Hours per week
+2026-10-01,LNS12300000,Employment-population ratio,59.3,Percent
+2026-10-01,LNS11300000,Labor force participation rate,61.9,Percent
+2026-10-01,CES0000000001,Total nonfarm payroll employment,159293.0,Thousands of jobs
+2026-10-01,LNS14000000,Unemployment rate,4.1,Percent
