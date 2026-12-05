@@ -32,3 +32,35 @@ unemployment_card.metric(
 )
 
 st.caption("Source: U.S. Bureau of Labor Statistics · Employment Situation")
+st.subheader("Explore labor market trends")
+
+indicator_col, period_col = st.columns(2)
+
+selected_indicator = indicator_col.selectbox(
+    "Indicator",
+    options=sorted(data["indicator"].unique()),
+    index=None,
+    placeholder="Choose an indicator",
+)
+
+selected_period = period_col.radio(
+    "Time period",
+    options=["Last 12 months", "All available history"],
+    horizontal=True,
+)
+
+if selected_indicator:
+    trend = data.loc[data["indicator"] == selected_indicator].sort_values("date")
+
+    if selected_period == "Last 12 months":
+        start_month = latest_month - pd.DateOffset(months=11)
+        trend = trend.loc[trend["date"] >= start_month]
+
+    unit = trend["unit"].iloc[0]
+    st.line_chart(
+        trend,
+        x="date",
+        y="value",
+        x_label="Month",
+        y_label=unit,
+    )
