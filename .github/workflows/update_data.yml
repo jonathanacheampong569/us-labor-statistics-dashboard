@@ -1,0 +1,81 @@
+name: Update BLS labor data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "25 15 * * *"  # Daily release check at 15:25 UTC
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-bls-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install packages
+        run: python -m pip install -r requirements.txt
+
+      - name: Check the latest published month
+        id: release
+        if: github.event_name == 'schedule'
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          from datetime import datetime
+          from html import unescape
+
+          import pandas as pd
+          import requests
+          from scripts.collect_bls import CSV_PATH, INDICATORS
+
+          url = "https://www.bls.gov/news.release/empsit.nr0.htm"
+          response = requests.get(url, timeout=30)
+          response.raise_for_status()
+
+          headline = re.search(
+              r"THE EMPLOYMENT SITUATION\s*[-–—]+\s*([A-Z]+)\s+(\d{4})",
+              unescape(response.text),
+              re.IGNORECASE,
+          )
+          if headline is None:
+              raise ValueError("Could not identify the month in the BLS headline.")
+
+          month = datetime.strptime(" ".join(headline.groups()), "%B %Y")
+          reference_date = month.strftime("%Y-%m-01")
+          data = pd.read_csv(CSV_PATH)
+          saved_ids = set(data.loc[data["date"] == reference_date, "series_id"])
+          needs_update = not set(INDICATORS).issubset(saved_ids)
+
+          print(f"BLS reference month: {reference_date}. Update needed: {needs_update}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"needed={str(needs_update).lower()}", file=output)
+          PY
+
+      - name: Run collection script
+        if: github.event_name == 'workflow_dispatch' || steps.release.outputs.needed == 'true'
+        run: python scripts/collect_bls.py
+
+      - name: Save updated CSV to GitHub
+        run: |
+          git add data/labor_market.csv
+          if git diff --cached --quiet; then
+            echo "CSV is already up to date."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update BLS labor market data"
+            git push
+          fi
