@@ -1,100 +1,196 @@
+"""ECON 8320 | Display the CSV maintained by GitHub Actions."""
 from pathlib import Path
 
 import pandas as pd
+import plotly.graph_objects as go
 import streamlit as st
 
+st.set_page_config(page_title="U.S. Labor Market Dashboard", page_icon="📊", layout="wide")
+CSV = Path(__file__).resolve().parent / "data" / "labor_market.csv"
+REPO = "https://github.com/jonathanacheampong569/us-labor-statistics-dashboard"
 
-st.set_page_config(page_title="U.S. Labor Market Dashboard", layout="wide")
-st.title("U.S. Labor Market Dashboard")
+# BLS series ID, short display name, unit type and line icon.
+SERIES = {
+    "CES0000000001": ("Nonfarm payroll employment", "jobs", "M3 7h18v14H3z M8 7V3h8v4 M3 12h18 M12 11v3"),
+    "LNS14000000": ("Unemployment rate", "rate", "M8 16l8-8 M8 8h.1 M16 16h.1 M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20"),
+    "LNS11300000": ("Labor force participation", "rate", "M4 20V10 M10 20V4 M16 20V8 M22 20V13"),
+    "LNS12300000": ("Employment-population ratio", "rate", "M12 3a4 4 0 1 1 0 8a4 4 0 1 1 0-8 M4 21v-2a8 6 0 0 1 16 0v2"),
+    "CES0500000003": ("Average hourly earnings", "pay", "M12 2v20 M18 6Q16 4 12 4C4 4 4 12 12 12S20 20 12 20Q8 20 6 18"),
+    "CES0500000002": ("Average weekly hours", "hours", "M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20 M12 6v6l4 2"),
+}
+WINDOWS = {"6M": 6, "12M": 12, "24M": 24, "All history": None}
 
-# Read the CSV that GitHub Actions updates after each BLS release.
-csv_path = Path(__file__).parent / "data" / "labor_market.csv"
-data = pd.read_csv(csv_path, parse_dates=["date"])
 
-# Use the latest month in the file so the cards update with each release.
-latest_month = data["date"].max()
-latest = data.loc[data["date"] == latest_month].set_index("series_id")
-st.subheader(f"Labor market snapshot for {latest_month:%B %Y}")
+def load_data():
+    raw = pd.read_csv(CSV, parse_dates=["date"])
+    raw["value"] = pd.to_numeric(raw["value"], errors="coerce")
+    table = raw.pivot(index="date", columns="series_id", values="value")
+    # Keep absent months as gaps, so comparisons always use actual calendar dates.
+    dates = pd.date_range(table.index.min(), table.index.max(), freq="MS")
+    return table.reindex(index=dates, columns=list(SERIES))
 
-payroll = latest["value"].get("CES0000000001")
-unemployment = latest["value"].get("LNS14000000")
 
-payroll_card, unemployment_card = st.columns(2)
+def display_value(value, kind, change=False):
+    if pd.isna(value):
+        return "Unavailable"
+    sign = "+" if change and value > 0 else ""
+    if kind == "jobs":
+        # Payrolls are stored in thousands of jobs.
+        return f"{sign}{value*1000:,.0f} jobs" if change else f"{value/1000:.3f}M jobs"
+    if kind == "pay":
+        return ("−" if value < 0 else sign) + f"${abs(value):.2f}"
+    if kind == "rate":
+        return f"{sign}{value:.1f}" + (" pp" if change else "%")
+    return f"{sign}{value:.1f} hrs"
 
-payroll_card.metric(
-    label="Total nonfarm payroll employment",
-    value=f"{payroll / 1_000:,.3f} million jobs" if pd.notna(payroll) else "Unavailable",
-)
 
-unemployment_card.metric(
-    label="Unemployment rate",
-    value=f"{unemployment:.1f}%" if pd.notna(unemployment) else "Unavailable",
-)
+def sparkline(values):
+    """Draw separate segments wherever the CSV has missing observations."""
+    tail = values.tail(12)
+    low, high = tail.min(), tail.max()
+    path, command = "", "M"
+    for i, value in enumerate(tail):
+        if pd.isna(value):
+            command = "M"
+            continue
+        x = i * 100 / max(len(tail) - 1, 1)
+        y = 16 if high == low else 29 - 26 * (value - low) / (high - low)
+        path += f"{command}{x:.2f},{y:.2f} "
+        command = "L"
+    return f'<svg class="spark" viewBox="0 0 100 32" aria-hidden="true"><path d="{path}"/></svg>'
 
-st.caption("Source: U.S. Bureau of Labor Statistics · Employment Situation")
-st.subheader("Explore labor market trends")
 
-indicator_col, period_col = st.columns(2)
+def trend(values, kind):
+    # Plot relative to a nearby baseline to avoid compressing small changes.
+    unit, fmt = {"jobs": ("Millions of jobs", ",.3f"), "rate": ("Percent", ".1f"),
+                 "pay": ("Dollars per hour", ".2f"), "hours": ("Hours per week", ".1f")}[kind]
+    y = values / 1000 if kind == "jobs" else values
+    lo, hi = y.min(), y.max()
+    pad = max((hi - lo) * 0.18, 0.01 if kind in ("jobs", "pay") else 0.1)
+    fig = go.Figure()
+    # Shade each continuous stretch separately to preserve gaps in the survey.
+    for _, segment in y.groupby(y.isna().cumsum()):
+        segment = segment.dropna()
+        if len(segment) < 2:
+            continue
+        xs = segment.index.tolist()
+        fig.add_scatter(x=[xs[0], *xs, xs[-1]], y=[lo-pad, *segment, lo-pad],
+                        fill="toself", fillcolor="rgba(37,99,235,.10)",
+                        mode="none", hoverinfo="skip")
+    fig.add_scatter(x=y.index, y=y.tolist(), mode="lines+markers", connectgaps=False,
+                    line=dict(color="#2563eb", width=3),
+                    marker=dict(size=7, color="white", line=dict(width=2, color="#2563eb")),
+                    text=[display_value(v, kind) for v in values],
+                    hovertemplate="%{x|%B %Y}<br><b>%{text}</b><extra></extra>")
+    if pd.notna(y.iloc[-1]):
+        fig.add_annotation(x=y.index[-1], y=y.iloc[-1], text=display_value(values.iloc[-1], kind),
+                           showarrow=False, xanchor="right", yshift=20, bgcolor="#2563eb",
+                           font=dict(color="white"), borderpad=4)
+    fig.update_layout(height=325, showlegend=False, template="plotly_white",
+                      margin=dict(l=10, r=32, t=22, b=12), font=dict(color="#475569", size=13),
+                      dragmode=False, hovermode="closest",
+                      xaxis=dict(showgrid=False, tickformat="%b '%y", dtick="M1" if len(y)<=12 else "M3" if len(y)<=36 else None),
+                      yaxis=dict(title=unit, range=[lo-pad, hi+pad], tickformat=fmt,
+                                 gridcolor="#e2e8f0", zeroline=False))
+    return fig
 
-selected_indicator = indicator_col.selectbox(
-    "Indicator",
-    options=sorted(data["indicator"].unique()),
-    index=None,
-    placeholder="Choose an indicator",
-)
 
-selected_period = period_col.radio(
-    "Time period",
-    options=["Last 12 months", "All available history"],
-    horizontal=True,
-)
+try:
+    data = load_data()
+    if data.empty or data.isna().all().all():
+        raise ValueError("No monthly observations found.")
+except (OSError, KeyError, ValueError) as error:
+    st.error(f"Check data/labor_market.csv — {error}")
+    st.stop()
 
-if selected_indicator:
-    trend = data.loc[data["indicator"] == selected_indicator].sort_values("date")
-    unit = trend["unit"].iloc[0]
-    values = trend.set_index("date")["value"]
+latest = data.index[-1]
+st.html("""
+<style>
+.stApp, [data-testid="stHeader"] {background:#f1f5f9;color:#0f172a}
+.block-container {max-width:1540px;padding:4rem 3% 2rem}
+.st-key-banner {background:#0f1d37;border-radius:15px;padding:20px 24px}
+.brand {font:750 clamp(23px,2.4vw,37px)/1.15 sans-serif;color:white;letter-spacing:-1px}
+.sub {color:#dce8fa;margin-top:6px;font-size:15px}
+.st-key-banner button {background:#14284a;color:white;border:1px solid #b8cef5}
+.st-key-banner button:hover {background:#2351a1;color:white}
+.cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kpi,.st-key-explorer {background:white;border:1px solid #dae3ef;border-radius:14px;
+box-shadow:0 3px 8px #1234560b;color:#10203c}
+.kpi {display:flex;align-items:center;padding:20px 14px;gap:12px;position:relative}
+.kpi:before {content:"";position:absolute;left:5px;top:13%;bottom:13%;width:4px;background:#2563eb;border-radius:6px}
+.chosen {border-color:#2563eb;box-shadow:0 0 0 1px #2563eb}
+.kpi svg {fill:none;stroke:#2563eb;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.symbol {width:44px;padding:10px;background:#eaf2ff;border-radius:10px;flex:none}
+.spark {width:24%;margin-left:auto;max-width:112px}
+.kpi .label {font-size:14px;color:#394c67}
+.kpi .big {font-size:clamp(21px,1.9vw,31px);font-weight:750;line-height:1.35;letter-spacing:-.7px}
+.st-key-explorer {padding:20px}
+.st-key-explorer .heading {font-size:25px;font-weight:750;letter-spacing:-.6px}
+.changes {display:flex;flex-wrap:wrap;gap:16px 36px;color:#475569;font-size:14px}
+.changes b {display:block;font-size:23px;line-height:1.35}
+.insight {background:#eaf2ff;color:#153367;padding:14px 18px;border-radius:10px}
+@media(max-width:1080px){.spark{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.cards{grid-template-columns:1fr;gap:8px}.kpi{padding:10px 14px}.spark{display:block}.st-key-explorer{padding:12px}}
+</style>
+""")
+with st.container(key="banner"):
+    left, right = st.columns([4, 1], vertical_alignment="center")
+    left.html(f'<div class="brand">U.S. Labor Market Dashboard</div><div class="sub">Bureau of Labor Statistics &nbsp; / &nbsp; Employment Situation &nbsp; · &nbsp; {latest:%B %Y}</div>')
+    right.download_button("Download CSV", CSV.read_bytes(), "labor_market.csv", "text/csv",
+                          icon=":material/download:")
+cards = st.empty()
+with st.container(key="explorer"):
+    title, picker, period = st.columns([1.1, 2, 1.8], vertical_alignment="center")
+    title.html('<div class="heading">Explore trends</div>')
+    names = {code: name + (", private sector" if kind in ("pay", "hours") else "")
+             for code, (name, kind, _) in SERIES.items()}
+    selected = picker.selectbox("Indicator", list(SERIES), index=4, format_func=names.get,
+                                label_visibility="collapsed")
+    window = period.segmented_control("Time period", list(WINDOWS), default="12M",
+                                      label_visibility="collapsed") or "12M"
+    items = []
+    for code, (name, kind, icon) in SERIES.items():
+        active = "chosen" if selected == code else ""
+        items.append(f"""<div class="kpi {active}">
+        <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>
+        <div><div class="label">{name}</div><div class="big">{display_value(data[code].iloc[-1],kind)}</div></div>
+        {sparkline(data[code])}</div>""")
+    cards.html('<div class="cards">' + "".join(items) + '</div>')
 
-    # Look up exact calendar months using the full history.
-    current = values.get(latest_month)
-    previous_month = latest_month - pd.DateOffset(months=1)
-    previous_year = latest_month - pd.DateOffset(years=1)
-
-    def format_change(comparison_date):
-        previous = values.get(comparison_date)
-        if pd.isna(current) or pd.isna(previous):
-            return "Unavailable"
-
-        change = round(current - previous, 3)
-
-        if unit == "Percent":
-            return f"{change:+.1f} percentage points"
-        if unit == "Thousands of jobs":
-            return f"{change * 1000:+,.0f} jobs"
-        if unit == "Dollars per hour":
-            return f"{change:+.2f} dollars per hour"
-        return f"{change:+.1f} hours per week"
-
-    st.subheader(f"{selected_indicator} · {latest_month:%B %Y}")
-
-    month_card, year_card = st.columns(2)
-    month_card.metric(
-        f"Monthly change since {previous_month:%B %Y}",
-        format_change(previous_month),
-    )
-    year_card.metric(
-        f"Yearly change since {previous_year:%B %Y}",
-        format_change(previous_year),
-    )
-
-    # The time-period control sets how much history the chart displays.
-    if selected_period == "Last 12 months":
-        start_month = latest_month - pd.DateOffset(months=11)
-        trend = trend.loc[trend["date"] >= start_month]
-
-    st.line_chart(
-        trend,
-        x="date",
-        y="value",
-        x_label="Month",
-        y_label=unit,
-    )
+    series = data[selected]
+    kind = SERIES[selected][1]
+    current = series.iloc[-1]
+    visible = series.tail(WINDOWS[window]) if WINDOWS[window] else series
+    # Look up comparison months before filtering the chart.
+    stats, sentences = [], []
+    for months, label in [(1, "Month over month"), (12, "Year over year")]:
+        prior = latest - pd.DateOffset(months=months)
+        delta = round(current - series.get(prior, float("nan")), 6)
+        color = "#10203c"
+        if pd.isna(delta):
+            sentence = f"Comparison with {prior:%B %Y} unavailable."
+        elif delta == 0:
+            sentence = f"Unchanged from {prior:%B %Y}."
+        else:
+            color = "#047857" if delta > 0 else "#b45309"
+            amount = display_value(abs(delta), kind).replace(" pp", " percentage points")
+            sentence = f"{'Up' if delta > 0 else 'Down'} {amount} from {prior:%B %Y}."
+        sentences.append(sentence)
+        stats.append(f'<div><b style="color:{color}">{display_value(delta,kind,True)}</b>{label}</div>')
+    st.html('<div class="changes">' + "".join(stats) + '</div>')
+    if visible.notna().any():
+        st.plotly_chart(trend(visible, kind), theme=None, width="stretch",
+                        config={"displayModeBar":False, "scrollZoom":False},
+                        key=f"{selected}-{window}")
+    else:
+        st.info("No reported values in this period.")
+    if visible.isna().any():
+        st.caption("Gaps indicate missing observations. Missing values are never treated as zero.")
+    st.html(f'<div class="insight"><b>{names[selected]} · {latest:%B %Y}</b> &nbsp; {" ".join(sentences)}</div>')
+    if kind == "rate":
+        st.caption("pp = percentage points")
+    with st.expander("View historical data"):
+        history = pd.DataFrame({"Month": visible.index.strftime("%B %Y"),
+                                names[selected]: [display_value(v,kind) for v in visible]})
+        st.dataframe(history.iloc[::-1], hide_index=True, width="stretch")
+st.markdown(f"Jonathan Acheampong &nbsp; · &nbsp; ECON 8320 &nbsp; · &nbsp; [GitHub]({REPO}) &nbsp; · &nbsp; [BLS Employment Situation](https://www.bls.gov/news.release/empsit.htm)")
