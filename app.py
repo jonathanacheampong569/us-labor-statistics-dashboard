@@ -1,4 +1,5 @@
 """ECON 8320 | Display the CSV maintained by GitHub Actions."""
+from base64 import b64encode
 from pathlib import Path
 
 import pandas as pd
@@ -44,6 +45,15 @@ def display_value(value, kind, change=False):
     return f"{sign}{value:.1f} hrs"
 
 
+def graphic(path, css_class, view_box):
+    # Render as a self-contained image so the card needs no inline SVG elements.
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view_box}">'
+           f'<path d="{path}" fill="none" stroke="#2563eb" stroke-width="2" '
+           'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    encoded = b64encode(svg.encode()).decode()
+    return f'<img class="{css_class}" alt="" src="data:image/svg+xml;base64,{encoded}">'
+
+
 def sparkline(values):
     """Draw separate segments wherever the CSV has missing observations."""
     tail = values.tail(12)
@@ -57,7 +67,7 @@ def sparkline(values):
         y = 16 if high == low else 29 - 26 * (value - low) / (high - low)
         path += f"{command}{x:.2f},{y:.2f} "
         command = "L"
-    return f'<svg class="spark" viewBox="0 0 100 32" aria-hidden="true"><path d="{path}"/></svg>'
+    return graphic(path, "spark", "-2 0 104 32")
 
 
 def trend(values, kind):
@@ -114,10 +124,11 @@ st.html("""
 .cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .kpi,.st-key-explorer {background:white;border:1px solid #dae3ef;border-radius:14px;
 box-shadow:0 3px 8px #1234560b;color:#10203c}
-.kpi {display:flex;align-items:center;padding:20px 14px;gap:12px;position:relative}
+.kpi {display:flex;align-items:center;padding:20px 20px;gap:12px;position:relative}
 .kpi:before {content:"";position:absolute;left:5px;top:13%;bottom:13%;width:4px;background:#2563eb;border-radius:6px}
 .chosen {border-color:#2563eb;box-shadow:0 0 0 1px #2563eb}
-.kpi svg {fill:none;stroke:#2563eb;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kpi img {display:block;height:auto;box-sizing:border-box}
+.st-key-explorer button[aria-checked="true"],.st-key-explorer button[aria-pressed="true"],.st-key-explorer button[data-testid*="Active"] {background:#2563eb!important;color:white!important;border-color:#2563eb!important}
 .symbol {width:44px;padding:10px;background:#eaf2ff;border-radius:10px;flex:none}
 .spark {width:24%;margin-left:auto;max-width:112px}
 .kpi .label {font-size:14px;color:#394c67}
@@ -126,9 +137,11 @@ box-shadow:0 3px 8px #1234560b;color:#10203c}
 .st-key-explorer .heading {font-size:25px;font-weight:750;letter-spacing:-.6px}
 .changes {display:flex;flex-wrap:wrap;gap:16px 36px;color:#475569;font-size:14px}
 .changes b {display:block;font-size:23px;line-height:1.35}
+.history {width:100%;border-collapse:collapse}
+.history th,.history td {padding:7px;text-align:left;border-bottom:1px solid #dae3ef}
 .insight {background:#eaf2ff;color:#153367;padding:14px 18px;border-radius:10px}
-@media(max-width:1080px){.spark{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.cards{grid-template-columns:1fr;gap:8px}.kpi{padding:10px 14px}.spark{display:block}.st-key-explorer{padding:12px}}
+@media(max-width:1080px){.kpi .spark{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.cards{grid-template-columns:1fr;gap:8px}.kpi{padding:10px 14px}.kpi .spark{display:block}.st-key-explorer{padding:12px}}
 </style>
 """)
 with st.container(key="banner"):
@@ -147,7 +160,7 @@ with st.container(key="explorer"):
     for code, (name, kind, icon) in SERIES.items():
         active = "chosen" if selected == code else ""
         items.append(f"""<div class="kpi {active}">
-        <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>
+        {graphic(icon, "symbol", "0 0 24 24")}
         <div><div class="label">{name}</div><div class="big">{display_value(data[code].iloc[-1],kind)}</div></div>
         {sparkline(data[code])}</div>""")
     cards.html('<div class="cards">' + "".join(items) + '</div>')
@@ -187,5 +200,5 @@ with st.container(key="explorer"):
     with st.expander("View historical data"):
         history = pd.DataFrame({"Month": visible.index.strftime("%B %Y"),
                                 names[selected]: [display_value(v,kind) for v in visible]})
-        st.dataframe(history.iloc[::-1], hide_index=True, width="stretch")
+        st.html(history.iloc[::-1].to_html(index=False, border=0, classes="history"))
 st.markdown(f"Jonathan Acheampong &nbsp; · &nbsp; ECON 8320 &nbsp; · &nbsp; [GitHub]({REPO}) &nbsp; · &nbsp; [BLS Employment Situation](https://www.bls.gov/news.release/empsit.htm)")
