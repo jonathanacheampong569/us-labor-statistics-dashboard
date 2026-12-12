@@ -111,8 +111,6 @@ st.html("""
 .st-key-banner {background:#0f1d37;border-radius:15px;padding:20px 24px}
 .brand {font:750 clamp(23px,2.4vw,37px)/1.15 sans-serif;color:white;letter-spacing:-1px}
 .sub {color:#dce8fa;margin-top:6px;font-size:15px}
-.st-key-banner button {background:#14284a;color:white;border:1px solid #b8cef5}
-.st-key-banner button:hover {background:#2351a1;color:white}
 .cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .kpi,.st-key-explorer {background:white;border:1px solid #dae3ef;border-radius:14px;
 box-shadow:0 3px 8px #1234560b;color:#10203c}
@@ -134,10 +132,7 @@ box-shadow:0 3px 8px #1234560b;color:#10203c}
 </style>
 """)
 with st.container(key="banner"):
-    left, right = st.columns([4, 1], vertical_alignment="center")
-    left.html(f'<div class="brand">U.S. Labor Market Dashboard</div><div class="sub">Bureau of Labor Statistics &nbsp; / &nbsp; Employment Situation &nbsp; · &nbsp; {latest:%B %Y}</div>')
-    right.download_button("Download CSV", CSV.read_bytes(), "labor_market.csv", "text/csv",
-                          icon=":material/download:")
+    st.html(f'<div class="brand">U.S. Labor Market Dashboard</div><div class="sub">Bureau of Labor Statistics &nbsp; / &nbsp; Employment Situation &nbsp; · &nbsp; {latest:%B %Y}</div>')
 cards = st.empty()
 with st.container(key="explorer"):
     title, picker, period = st.columns([1.1, 2, 1.8], vertical_alignment="center")
