@@ -15,6 +15,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -29,48 +30,62 @@ jobs:
 
       - name: Check the latest published month
         id: release
-        if: github.event_name == 'schedule'
         run: |
           python - <<'PY'
           import os
-          import re
-          from datetime import datetime
-          from html import unescape
-
           import pandas as pd
           import requests
           from scripts.collect_bls import CSV_PATH, INDICATORS
 
-          url = "https://www.bls.gov/news.release/empsit.nr0.htm"
+          # Retrieve nonfarm payroll data directly from the BLS API
+          url = "https://api.bls.gov/publicAPI/v1/timeseries/data/CES0000000001"
+
           response = requests.get(url, timeout=30)
           response.raise_for_status()
+          result = response.json()
 
-          headline = re.search(
-              r"THE EMPLOYMENT SITUATION\s*[-–—]+\s*([A-Z]+)\s+(\d{4})",
-              unescape(response.text),
-              re.IGNORECASE,
+          # Verify that the API request was successful
+          if result["status"] != "REQUEST_SUCCEEDED":
+              raise RuntimeError(result.get("message", "BLS API request failed"))
+
+          # Identify the latest available reporting month
+          observations = result["Results"]["series"][0]["data"]
+
+          valid_months = {f"M{i:02d}" for i in range(1, 13)}
+
+          reference_date = max(
+              f"{row['year']}-{row['period'][1:]}-01"
+              for row in observations
+              if row["period"] in valid_months
           )
-          if headline is None:
-              raise ValueError("Could not identify the month in the BLS headline.")
 
-          month = datetime.strptime(" ".join(headline.groups()), "%B %Y")
-          reference_date = month.strftime("%Y-%m-01")
+          # Read the existing dataset
           data = pd.read_csv(CSV_PATH)
-          saved_ids = set(data.loc[data["date"] == reference_date, "series_id"])
+
+          # Check whether all six indicators have been collected
+          saved_ids = set(
+              data.loc[data["date"] == reference_date, "series_id"]
+          )
+
           needs_update = not set(INDICATORS).issubset(saved_ids)
 
-          print(f"BLS reference month: {reference_date}. Update needed: {needs_update}")
+          print(f"Latest BLS reporting month: {reference_date}")
+          print(f"Update needed: {needs_update}")
+
+          # Pass the result to the next workflow step
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               print(f"needed={str(needs_update).lower()}", file=output)
           PY
 
       - name: Run collection script
-        if: github.event_name == 'workflow_dispatch' || steps.release.outputs.needed == 'true'
+        if: steps.release.outputs.needed == 'true'
         run: python scripts/collect_bls.py
 
       - name: Save updated CSV to GitHub
+        if: steps.release.outputs.needed == 'true'
         run: |
           git add data/labor_market.csv
+
           if git diff --cached --quiet; then
             echo "CSV is already up to date."
           else
